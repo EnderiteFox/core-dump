@@ -12,6 +12,16 @@ func _ready() -> void:
 	load_settings()
 	self.tree_exiting.connect(save_settings)
 
+	# Set settings from command line
+	var user_args: PackedStringArray = OS.get_cmdline_user_args()
+	for i in range(user_args.size()):
+		if user_args[i] == "--username":
+			if i + 1 >= user_args.size():
+				push_error("Missing username")
+			else:
+				push_warning("Set username to ", user_args[i + 1])
+				username = user_args[i + 1]
+
 
 func save_settings() -> void:
 	var config := ConfigFile.new()

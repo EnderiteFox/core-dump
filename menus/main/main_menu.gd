@@ -16,7 +16,6 @@ var host_tween: Tween = null
 
 
 func _ready() -> void:
-	Settings.load_settings()
 	settings_button.pressed.connect(_open_settings_menu)
 	settings_menu.exiting.connect(_close_settings_menu)
 	exit_button.pressed.connect(get_tree().quit)
