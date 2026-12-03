@@ -22,6 +22,8 @@ var disconnection_reason: String
 
 
 func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	
 	if not disconnection_reason.is_empty():
 		show_disconnection_popup(disconnection_reason)
 		
