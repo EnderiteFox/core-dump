@@ -177,7 +177,7 @@ func send_chat_message(message: String) -> void:
 	
 	var player_name: String = player_profiles[peer_id].username
 	
-	on_chat_message.rpc(player_name + ": " + message)
+	on_chat_message.rpc(player_name + ": " + message.replace("[", "[lb]"))
 	
 	
 @rpc("authority", "call_remote", "reliable", CHAT_CHANNEL)
