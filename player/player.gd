@@ -55,11 +55,18 @@ const WALL_RUN_GRAVITY_FACTOR: float = 0.85
 
 var is_local: bool = false
 var capturing_cursor: bool = true
+var game_instance: GameInstance
+
+# Wall run
 var wall_run_direction := WallRunDirection.NONE
 var can_wall_run: bool = true
 var wall_run_time: float = 0.0
 var wall_run_cooldown_timer: SceneTreeTimer = null
-var game_instance: GameInstance
+
+# Interactables
+@export var interaction_area: Area3D
+var interactables_in_range: Array[BaseClientInteractable]
+var interacting_with: BaseClientInteractable = null
 
 
 func _enter_tree() -> void:
@@ -72,6 +79,9 @@ func _ready() -> void:
 	
 	wall_run_start.connect(_on_wall_run_start)
 	wall_run_end.connect(_on_wall_run_end)
+	
+	interaction_area.area_entered.connect(_on_interactable_entered)
+	interaction_area.area_exited.connect(_on_interactable_exited)
 	
 	if player_id == multiplayer.get_unique_id():
 		# Local initialization
@@ -103,9 +113,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		capturing_cursor = not capturing_cursor
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED if capturing_cursor else Input.MOUSE_MODE_VISIBLE)
 		get_viewport().set_input_as_handled()
-		return
 		
-		
+
+func _process(delta: float) -> void:
+	_process_interactables(delta)
+
+
 func _physics_process(delta: float) -> void:
 	# Handle movement
 	
@@ -185,6 +198,9 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	
+
+#region Wall Run
+
 	
 # Handles the wall run detection
 # Returns the normal of the wall the player is running on, or Vector2.ZERO if the player is not wall running
@@ -297,14 +313,77 @@ func _on_wall_run_end() -> void:
 		
 func _on_wall_run_cooldown_ended() -> void:
 	can_wall_run = true
-	
-	
-func _on_menu_closed() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED if capturing_cursor else Input.MOUSE_MODE_VISIBLE)
-	
-	
+
+
 enum WallRunDirection {
 	NONE,
 	LEFT,
 	RIGHT
 }
+
+
+#endregion
+
+
+func _on_menu_closed() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED if capturing_cursor else Input.MOUSE_MODE_VISIBLE)
+
+
+#region Interactables
+
+
+func _process_interactables(delta: float) -> void:
+	interactables_in_range.sort_custom(
+			func (interactable1: BaseClientInteractable, interactable2: BaseClientInteractable) -> bool:
+				return interactable1.global_position.distance_squared_to(self.global_position) < interactable2.global_position.distance_squared_to(self.global_position)
+	)
+	
+	if interactables_in_range.is_empty():
+		return
+	
+	var closest: BaseClientInteractable = interactables_in_range[0]
+	
+	# If we keep the key pressed and we change target, reset both the former and new objects
+	if closest != interacting_with:
+		if interacting_with != null:
+			interacting_with.set_interaction_time(0.0)
+		closest.set_interaction_time(0.0)
+		interacting_with = closest
+	
+	for interactable: BaseClientInteractable in interactables_in_range:
+		# Only the tooltip of the closest interactable is visible
+		interactable.tooltip.visible = interactable == closest
+	
+	# Increase interaction time
+	if Input.is_action_pressed(&"interact"):
+		interacting_with.set_interaction_time(interacting_with.get_interaction_time() + delta)
+
+
+func _on_interactable_entered(area: Area3D) -> void:
+	if not is_local:
+		return
+	
+	if area is not BaseClientInteractable:
+		return
+	var interactable: BaseClientInteractable = area
+	
+	interactable.set_interaction_time(0.0)
+	interactables_in_range.append(interactable)
+
+
+func _on_interactable_exited(area: Area3D) -> void:
+	if not is_local:
+		return
+	
+	if area is not BaseClientInteractable:
+		return
+	var interactable: BaseClientInteractable = area
+	
+	interactable.set_interaction_time(0.0)
+	interactable.tooltip.visible = false
+	if interacting_with == interactable:
+		interacting_with = null
+	interactables_in_range.erase(interactable)
+
+
+#endregion

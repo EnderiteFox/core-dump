@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://cd8b0as2ng35h" path="res://material/edge_detection.gdshader" id="1_m5s3b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_562sb"]
-render_priority = 1
+render_priority = 0
 shader = ExtResource("1_m5s3b")
 shader_parameter/outlineColor = Color(0, 1, 0, 0.78039217)
 shader_parameter/depth_threshold = 0.001

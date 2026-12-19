@@ -7,6 +7,9 @@ signal server_ended
 
 signal disconnected(reason: String)
 
+signal player_joined(player_id: int)
+signal player_left(player_id: int)
+
 
 const CHAT_CHANNEL: int = 1
 const GAME_EVENT_CHANNEL: int = 2
@@ -103,6 +106,7 @@ func _on_peer_connected(peer_id: int) -> void:
 	
 	var player_profile: PlayerProfile = player_profiles[peer_id]
 	on_chat_message.rpc("[color=green]" + player_profile.username + " joined the game[/color]")
+	player_joined.emit(peer_id)
 	
 	
 func _on_peer_disconnected(peer_id: int) -> void:
@@ -113,6 +117,7 @@ func _on_peer_disconnected(peer_id: int) -> void:
 	
 	var player_profile: PlayerProfile = player_profiles[peer_id]
 	on_chat_message.rpc("[color=red]" + player_profile.username + " left the game[/color]")
+	player_left.emit(peer_id)
 	player_profiles.erase(peer_id)
 	var encoded_profiles: Dictionary[int, Dictionary]
 	for profile_peer_id: int in player_profiles:
@@ -157,8 +162,28 @@ func remove_player(player_id: int) -> void:
 	var player: Player = players.get_node(str(player_id))
 	player.leaving_game.emit()
 	player.queue_free()
+
+
+## Returns the local player[br]
+## On the server, returns null
+func get_local_player() -> Player:
+	if is_server:
+		return null
 	
-	
+	var local_players: Array[Node] = players.get_children().filter(
+			func(player: Player) -> bool:
+				return player.is_local
+	)
+	if local_players.is_empty():
+		push_error("Tried to get local player, but there was no player")
+		return null
+	elif local_players.size() > 1:
+		push_error("Tried to get local player, but there was multiple")
+		return null
+	else:
+		return local_players[0] as Player
+
+
 @rpc("authority", "call_remote", "reliable", GAME_EVENT_CHANNEL)
 func send_profile_list(profile_list: Dictionary[int, Dictionary]) -> void:
 	for peer_id: int in profile_list:
