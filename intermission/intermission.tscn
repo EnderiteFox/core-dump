@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c3lqu3jcj8xsn" path="res://intermission/intermission_level.gd" id="1_rqrmq"]
 [ext_resource type="Material" uid="uid://b4dmgnci3crvd" path="res://material/solid_wireframe.tres" id="2_mimuf"]
 [ext_resource type="FontFile" uid="uid://c1q67vy31h48x" path="res://font/GeistPixel-Regular-VariableFont_ELSH.ttf" id="2_rqrmq"]
+[ext_resource type="PackedScene" uid="uid://bkfji1d442f26" path="res://intermission/interactable/leave_game/leave_game_interactable.tscn" id="3_b0epg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mimuf"]
 size = Vector3(2.92, 2.92, 2.92)
@@ -256,6 +257,9 @@ mesh = SubResource("CylinderMesh_sgrh4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LeavePedestal" unique_id=2126040956]
 shape = SubResource("CylinderShape3D_sgrh4")
+
+[node name="LeaveGameInteractable" parent="LeavePedestal" unique_id=1673541100 instance=ExtResource("3_b0epg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 
 [node name="Parkour" type="StaticBody3D" parent="." unique_id=1005978594]
 

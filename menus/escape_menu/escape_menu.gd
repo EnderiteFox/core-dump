@@ -22,7 +22,7 @@ func _ready() -> void:
 	animation_player.animation_finished.connect(_on_animation_finished)
 	resume_button.pressed.connect(close)
 	setting_button.pressed.connect(_on_settings_button_pressed)
-	leave_button.pressed.connect(_on_leave_button_pressed)
+	leave_button.pressed.connect(leave_game)
 	
 	
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -53,7 +53,7 @@ func _on_settings_button_pressed() -> void:
 	pass
 
 
-func _on_leave_button_pressed() -> void:
+func leave_game() -> void:
 	get_tree().change_scene_to_file("uid://bf3ph1ps23j8b")
 	
 	
