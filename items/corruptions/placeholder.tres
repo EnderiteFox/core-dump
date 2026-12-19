@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://cg71wsco3vuog"]
 
-[ext_resource type="Script" uid="uid://rlcjvhjkdwtg" path="item_data.gd" id="1_iupok"]
+[ext_resource type="Script" uid="uid://rlcjvhjkdwtg" path="res://items/base/item_data.gd" id="1_iupok"]
+[ext_resource type="Script" uid="uid://gxw4o1gpmybl" path="res://value_modifiers/base_modifiers/base_modifier.gd" id="2_c1qa5"]
 
 [resource]
 script = ExtResource("1_iupok")
