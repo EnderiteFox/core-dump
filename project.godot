@@ -97,6 +97,7 @@ locale/translations=PackedStringArray("res://translations/upgrades.en.translatio
 [physics]
 
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
