@@ -46,7 +46,7 @@ properties/1/path = NodePath(".:view_direction")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=334881088 node_paths=PackedStringArray("right_wall_run_raycast", "left_wall_run_raycast", "right_wall_run_additional_raycasts", "left_wall_run_additional_raycasts")]
+[node name="Player" type="CharacterBody3D" unique_id=334881088 node_paths=PackedStringArray("right_wall_run_raycast", "left_wall_run_raycast", "right_wall_run_additional_raycasts", "left_wall_run_additional_raycasts", "interaction_area")]
 collision_layer = 2
 axis_lock_angular_x = true
 axis_lock_angular_z = true
@@ -55,6 +55,14 @@ right_wall_run_raycast = NodePath("RightWallRunRaycast")
 left_wall_run_raycast = NodePath("LeftWallRunRaycast")
 right_wall_run_additional_raycasts = [NodePath("RightWallRunRaycast2"), NodePath("RightWallRunRaycast3")]
 left_wall_run_additional_raycasts = [NodePath("LeftWallRunRaycast2"), NodePath("LeftWallRunRaycast3")]
+interaction_area = NodePath("InteractionArea")
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=1259913117]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=653278248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CylinderShape3D_kqu6x")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=451822149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

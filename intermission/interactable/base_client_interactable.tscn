@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dpl5y00q6ujw2"]
+
+[ext_resource type="Script" uid="uid://dccuu4bsn4g2k" path="res://intermission/interactable/base_client_interactable.gd" id="1_kepmt"]
+[ext_resource type="PackedScene" uid="uid://bbodbdg8wfi60" path="res://intermission/interactable/interactable_item_tooltip.tscn" id="2_dg0q6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_asokw"]
+size = Vector2(32, 32)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_pqa78"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_asokw"]
+radius = 0.75
+
+[node name="Interactable" type="Area3D" unique_id=1164568121 node_paths=PackedStringArray("sprite", "tooltip")]
+script = ExtResource("1_kepmt")
+sprite = NodePath("Icon")
+tooltip = NodePath("Tooltip")
+
+[node name="Icon" type="Sprite3D" parent="." unique_id=31038824]
+cast_shadow = 0
+pixel_size = 0.015
+billboard = 1
+no_depth_test = true
+texture_filter = 0
+render_priority = 1
+texture = SubResource("PlaceholderTexture2D_asokw")
+
+[node name="Tooltip" type="Sprite3D" parent="." unique_id=946509031]
+visible = false
+sorting_offset = 0.1
+cast_shadow = 0
+offset = Vector2(0, -300)
+pixel_size = 0.002
+billboard = 1
+no_depth_test = true
+render_priority = 1
+texture = SubResource("ViewportTexture_pqa78")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=248652467]
+shape = SubResource("SphereShape3D_asokw")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=189861463]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1024, 512)
+
+[node name="ItemTooltip" parent="SubViewport" unique_id=1780490526 instance=ExtResource("2_dg0q6")]
