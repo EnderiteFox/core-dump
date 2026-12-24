@@ -5,19 +5,52 @@
 [ext_resource type="Script" uid="uid://22vieyq7o4ce" path="res://items/manager/item_manager.gd" id="2_8b8kn"]
 [ext_resource type="PackedScene" uid="uid://w1pay701iunq" path="res://environment/world_environment.tscn" id="3_8b8kn"]
 [ext_resource type="Script" uid="uid://co624txts1nsf" path="res://value_modifiers/value_modifier_manager.gd" id="3_bssri"]
+[ext_resource type="Script" uid="uid://w7yxyg1rho8o" path="res://game/managers/chat_manager.gd" id="4_tgd0y"]
+[ext_resource type="Script" uid="uid://b8ealswc34oub" path="res://game/managers/player_manager.gd" id="5_uxgke"]
+[ext_resource type="Script" uid="uid://bhqjifx67s1o2" path="res://game/managers/multiplayer_manager.gd" id="6_iab2c"]
+[ext_resource type="Script" uid="uid://b8gkw8v55d0ow" path="res://game/managers/game_progress_manager.gd" id="7_v4uod"]
+[ext_resource type="Script" uid="uid://cfpj80l4a76bi" path="res://game/managers/lobby_settings_manager.gd" id="8_v4uod"]
 
-[node name="GameInstance" type="Node3D" unique_id=900433157 node_paths=PackedStringArray("item_manager", "value_modifier_manager")]
+[node name="GameInstance" type="Node3D" unique_id=900433157 node_paths=PackedStringArray("item_manager", "value_modifier_manager", "chat_manager", "player_manager", "multiplayer_manager", "game_progress_manager", "lobby_settings_manager")]
 script = ExtResource("1_bp538")
-item_manager = NodePath("ItemManager")
-value_modifier_manager = NodePath("ValueModifierManager")
+item_manager = NodePath("Managers/ItemManager")
+value_modifier_manager = NodePath("Managers/ValueModifierManager")
+chat_manager = NodePath("Managers/ChatManager")
+player_manager = NodePath("Managers/PlayerManager")
+multiplayer_manager = NodePath("Managers/MultiplayerManager")
+game_progress_manager = NodePath("Managers/GameProgressManager")
+lobby_settings_manager = NodePath("Managers/LobbySettingsManager")
 
-[node name="ItemManager" type="Node" parent="." unique_id=86948453]
+[node name="Managers" type="Node" parent="." unique_id=1672320926]
+
+[node name="ItemManager" type="Node" parent="Managers" unique_id=86948453]
 script = ExtResource("2_8b8kn")
 
-[node name="ValueModifierManager" type="Node" parent="." unique_id=567463970 node_paths=PackedStringArray("game_instance", "item_manager")]
+[node name="ValueModifierManager" type="Node" parent="Managers" unique_id=567463970 node_paths=PackedStringArray("game_instance", "item_manager")]
 script = ExtResource("3_bssri")
-game_instance = NodePath("..")
+game_instance = NodePath("../..")
 item_manager = NodePath("../ItemManager")
+
+[node name="ChatManager" type="Node" parent="Managers" unique_id=864821545 node_paths=PackedStringArray("game_instance")]
+script = ExtResource("4_tgd0y")
+game_instance = NodePath("../..")
+
+[node name="PlayerManager" type="Node" parent="Managers" unique_id=307013524 node_paths=PackedStringArray("game_instance", "players")]
+script = ExtResource("5_uxgke")
+game_instance = NodePath("../..")
+players = NodePath("../../Players")
+
+[node name="MultiplayerManager" type="Node" parent="Managers" unique_id=784408219 node_paths=PackedStringArray("game_instance")]
+script = ExtResource("6_iab2c")
+game_instance = NodePath("../..")
+
+[node name="GameProgressManager" type="Node" parent="Managers" unique_id=21615242 node_paths=PackedStringArray("game_instance")]
+script = ExtResource("7_v4uod")
+game_instance = NodePath("../..")
+
+[node name="LobbySettingsManager" type="Node" parent="Managers" unique_id=1421109931 node_paths=PackedStringArray("game_instance")]
+script = ExtResource("8_v4uod")
+game_instance = NodePath("../..")
 
 [node name="Intermission" parent="." unique_id=1306975119 instance=ExtResource("2_7rpgn")]
 unique_name_in_owner = true

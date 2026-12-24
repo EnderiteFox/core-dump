@@ -3,4 +3,4 @@ extends BaseClientInteractable
 
 
 func interact() -> void:
-	game_instance.get_local_player().menu.leave_game()
+	game_instance.player_manager.get_local_player().menu.leave_game()
